@@ -1,0 +1,58 @@
+name: macOS Build
+
+on:
+  push:
+    branches: [main, "cursor/**"]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Select Xcode
+        run: |
+          sudo xcode-select -s /Applications/Xcode.app/Contents/Developer || true
+          xcodebuild -version
+          swift --version
+
+      - name: Build Release
+        run: |
+          xcodebuild \
+            -project QuantMac.xcodeproj \
+            -scheme QuantMac \
+            -configuration Release \
+            -derivedDataPath build \
+            -destination "platform=macOS" \
+            CODE_SIGN_IDENTITY="-" \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGNING_ALLOWED=YES \
+            build
+
+      - name: Headless verify sample import, analysis, and quotes
+        run: |
+          APP="build/Build/Products/Release/QuantMac.app/Contents/MacOS/QuantMac"
+          SAMPLE="$PWD/SampleData"
+          OUT="$PWD/dist-verify.json"
+          mkdir -p dist
+          "$APP" --headless-verify --sample-dir "$SAMPLE" --out "$OUT"
+          cat "$OUT"
+
+      - name: Package zip and dmg
+        run: |
+          chmod +x scripts/package_app.sh
+          CONFIGURATION=Release DERIVED_DATA="$PWD/build" scripts/package_app.sh
+          ls -lh dist
+
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: QuantMac-macos
+          path: |
+            dist/QuantMac.app.zip
+            dist/QuantMac.dmg
+          if-no-files-found: error

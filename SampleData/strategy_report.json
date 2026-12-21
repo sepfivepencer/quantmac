@@ -1,0 +1,1214 @@
+{
+  "name": "Demo Multi-Asset Strategy",
+  "equity": [
+    {
+      "date": "2024-01-02",
+      "equity": 1003550.0,
+      "symbol": "STRATEGY"
+    },
+    {
+      "date": "2024-01-03",
+      "equity": 1007775.05,
+      "symbol": "STRATEGY"
+    },
+    {
+      "date": "2024-01-04",
+      "equity": 1012664.42,
+      "symbol": "STRATEGY"
+    },
+    {
+      "date": "2024-01-05",
+      "equity": 1018200.23,
+      "symbol": "STRATEGY"
+    },
+    {
+      "date": "2024-01-08",
+      "equity": 1024357.37,
+      "symbol": "STRATEGY"
+    },
+    {
+      "date": "2024-01-09",
+      "equity": 1031103.44,
+      "symbol": "STRATEGY"
+    },
+    {
+      "date": "2024-01-10",
+      "equity": 1038398.81,
+      "symbol": "STRATEGY"
+    },
+    {
+      "date": "2024-01-11",
+      "equity": 1046196.6,
+      "symbol": "STRATEGY"
+    },
+    {
+      "date": "2024-01-12",
+      "equity": 1054442.86,
+      "symbol": "STRATEGY"
+    },
+    {
+      "date": "2024-01-15",
+      "equity": 1063076.78,
+      "symbol": "STRATEGY"
+    },
+    {
+      "date": "2024-01-16",
+      "equity": 1072030.99,
+      "symbol": "STRATEGY"
+    },
+    {
+      "date": "2024-01-17",
+      "equity": 1081231.96,
+      "symbol": "STRATEGY"
+    },
+    {
+      "date": "2024-01-18",
+      "equity": 1090600.56,
+      "symbol": "STRATEGY"
+    },
+    {
+      "date": "2024-01-19",
+      "equity": 1100052.72,
+      "symbol": "STRATEGY"
+    },
+    {
+      "date": "2024-01-22",
+      "equity": 1109500.2,
+      "symbol": "STRATEGY"
+    },
+    {
+      "date": "2024-01-23",
+      "equity": 1118851.58,
+      "symbol": "STRATEGY"
+    },
+    {
+      "date": "2024-01-24",
+      "equity": 1128013.23,
+      "symbol": "STRATEGY"
+    },
+    {
+      "date": "2024-01-25",
+      "equity": 1136890.59,
+      "symbol": "STRATEGY"
+    },
+    {
+      "date": "2024-01-26",
+      "equity": 1145389.4,
+      "symbol": "STRATEGY"
+    },
+    {
+      "date": "2024-01-29",
+      "equity": 1153417.06,
+      "symbol": "STRATEGY"
+    },
+    {
+      "date": "2024-01-30",
+      "equity": 1160884.14,
+      "symbol": "STRATEGY"
+    },
+    {
+      "date": "2024-01-31",
+      "equity": 1167705.78,
+      "symbol": "STRATEGY"
+    },
+    {
+      "date": "2024-02-01",
+      "equity": 1173803.18,
+      "symbol": "STRATEGY"
+    },
+    {
+      "date": "2024-02-02",
+      "equity": 1179105.0,
+      "symbol": "STRATEGY"
+    },
+    {
+      "date": "2024-02-05",
+      "equity": 1183548.72,
+      "symbol": "STRATEGY"
+    },
+    {
+      "date": "2024-02-06",
+      "equity": 1187081.82,
+      "symbol": "STRATEGY"
+    },
+    {
+      "date": "2024-02-07",
+      "equity": 1189662.84,
+      "symbol": "STRATEGY"
+    },
+    {
+      "date": "2024-02-08",
+      "equity": 1191262.23,
+      "symbol": "STRATEGY"
+    },
+    {
+      "date": "2024-02-09",
+      "equity": 1191862.98,
+      "symbol": "STRATEGY"
+    },
+    {
+      "date": "2024-02-12",
+      "equity": 1191460.98,
+      "symbol": "STRATEGY"
+    },
+    {
+      "date": "2024-02-13",
+      "equity": 1190065.19,
+      "symbol": "STRATEGY"
+    },
+    {
+      "date": "2024-02-14",
+      "equity": 1187697.42,
+      "symbol": "STRATEGY"
+    },
+    {
+      "date": "2024-02-15",
+      "equity": 1184391.98,
+      "symbol": "STRATEGY"
+    },
+    {
+      "date": "2024-02-16",
+      "equity": 1180195.0,
+      "symbol": "STRATEGY"
+    },
+    {
+      "date": "2024-02-19",
+      "equity": 1175163.56,
+      "symbol": "STRATEGY"
+    },
+    {
+      "date": "2024-02-20",
+      "equity": 1169364.6,
+      "symbol": "STRATEGY"
+    },
+    {
+      "date": "2024-02-21",
+      "equity": 1162873.67,
+      "symbol": "STRATEGY"
+    },
+    {
+      "date": "2024-02-22",
+      "equity": 1155773.6,
+      "symbol": "STRATEGY"
+    },
+    {
+      "date": "2024-02-23",
+      "equity": 1148152.98,
+      "symbol": "STRATEGY"
+    },
+    {
+      "date": "2024-02-26",
+      "equity": 1140104.75,
+      "symbol": "STRATEGY"
+    },
+    {
+      "date": "2024-02-27",
+      "equity": 1131724.63,
+      "symbol": "STRATEGY"
+    },
+    {
+      "date": "2024-02-28",
+      "equity": 1123109.68,
+      "symbol": "STRATEGY"
+    },
+    {
+      "date": "2024-02-29",
+      "equity": 1114356.93,
+      "symbol": "STRATEGY"
+    },
+    {
+      "date": "2024-03-01",
+      "equity": 1105562.01,
+      "symbol": "STRATEGY"
+    },
+    {
+      "date": "2024-03-04",
+      "equity": 1096818.03,
+      "symbol": "STRATEGY"
+    },
+    {
+      "date": "2024-03-05",
+      "equity": 1088214.46,
+      "symbol": "STRATEGY"
+    },
+    {
+      "date": "2024-03-06",
+      "equity": 1079836.24,
+      "symbol": "STRATEGY"
+    },
+    {
+      "date": "2024-03-07",
+      "equity": 1071762.95,
+      "symbol": "STRATEGY"
+    },
+    {
+      "date": "2024-03-08",
+      "equity": 1064068.22,
+      "symbol": "STRATEGY"
+    },
+    {
+      "date": "2024-03-11",
+      "equity": 1056819.18,
+      "symbol": "STRATEGY"
+    },
+    {
+      "date": "2024-03-12",
+      "equity": 1050076.09,
+      "symbol": "STRATEGY"
+    },
+    {
+      "date": "2024-03-13",
+      "equity": 1043892.01,
+      "symbol": "STRATEGY"
+    },
+    {
+      "date": "2024-03-14",
+      "equity": 1038312.71,
+      "symbol": "STRATEGY"
+    },
+    {
+      "date": "2024-03-15",
+      "equity": 1033376.47,
+      "symbol": "STRATEGY"
+    },
+    {
+      "date": "2024-03-18",
+      "equity": 1029114.14,
+      "symbol": "STRATEGY"
+    },
+    {
+      "date": "2024-03-19",
+      "equity": 1025549.08,
+      "symbol": "STRATEGY"
+    },
+    {
+      "date": "2024-03-20",
+      "equity": 1022697.32,
+      "symbol": "STRATEGY"
+    },
+    {
+      "date": "2024-03-21",
+      "equity": 1020567.56,
+      "symbol": "STRATEGY"
+    },
+    {
+      "date": "2024-03-22",
+      "equity": 1019161.42,
+      "symbol": "STRATEGY"
+    },
+    {
+      "date": "2024-03-25",
+      "equity": 1018473.47,
+      "symbol": "STRATEGY"
+    },
+    {
+      "date": "2024-03-26",
+      "equity": 1018491.5,
+      "symbol": "STRATEGY"
+    },
+    {
+      "date": "2024-03-27",
+      "equity": 1019196.63,
+      "symbol": "STRATEGY"
+    },
+    {
+      "date": "2024-03-28",
+      "equity": 1020563.58,
+      "symbol": "STRATEGY"
+    },
+    {
+      "date": "2024-03-29",
+      "equity": 1022560.83,
+      "symbol": "STRATEGY"
+    },
+    {
+      "date": "2024-04-01",
+      "equity": 1025150.96,
+      "symbol": "STRATEGY"
+    },
+    {
+      "date": "2024-04-02",
+      "equity": 1028290.87,
+      "symbol": "STRATEGY"
+    },
+    {
+      "date": "2024-04-03",
+      "equity": 1031932.17,
+      "symbol": "STRATEGY"
+    },
+    {
+      "date": "2024-04-04",
+      "equity": 1036021.53,
+      "symbol": "STRATEGY"
+    },
+    {
+      "date": "2024-04-05",
+      "equity": 1040501.15,
+      "symbol": "STRATEGY"
+    },
+    {
+      "date": "2024-04-08",
+      "equity": 1045309.29,
+      "symbol": "STRATEGY"
+    },
+    {
+      "date": "2024-04-09",
+      "equity": 1050380.82,
+      "symbol": "STRATEGY"
+    },
+    {
+      "date": "2024-04-10",
+      "equity": 1055647.9,
+      "symbol": "STRATEGY"
+    },
+    {
+      "date": "2024-04-11",
+      "equity": 1061040.73,
+      "symbol": "STRATEGY"
+    },
+    {
+      "date": "2024-04-12",
+      "equity": 1066488.33,
+      "symbol": "STRATEGY"
+    },
+    {
+      "date": "2024-04-15",
+      "equity": 1071919.42,
+      "symbol": "STRATEGY"
+    },
+    {
+      "date": "2024-04-16",
+      "equity": 1077263.38,
+      "symbol": "STRATEGY"
+    },
+    {
+      "date": "2024-04-17",
+      "equity": 1082451.21,
+      "symbol": "STRATEGY"
+    },
+    {
+      "date": "2024-04-18",
+      "equity": 1087416.51,
+      "symbol": "STRATEGY"
+    },
+    {
+      "date": "2024-04-19",
+      "equity": 1092096.53,
+      "symbol": "STRATEGY"
+    },
+    {
+      "date": "2024-04-22",
+      "equity": 1096433.16,
+      "symbol": "STRATEGY"
+    },
+    {
+      "date": "2024-04-23",
+      "equity": 1100373.87,
+      "symbol": "STRATEGY"
+    },
+    {
+      "date": "2024-04-24",
+      "equity": 1103872.61,
+      "symbol": "STRATEGY"
+    },
+    {
+      "date": "2024-04-25",
+      "equity": 1106890.63,
+      "symbol": "STRATEGY"
+    },
+    {
+      "date": "2024-04-26",
+      "equity": 1109397.16,
+      "symbol": "STRATEGY"
+    },
+    {
+      "date": "2024-04-29",
+      "equity": 1111369.99,
+      "symbol": "STRATEGY"
+    },
+    {
+      "date": "2024-04-30",
+      "equity": 1112795.88,
+      "symbol": "STRATEGY"
+    },
+    {
+      "date": "2024-05-01",
+      "equity": 1113670.76,
+      "symbol": "STRATEGY"
+    },
+    {
+      "date": "2024-05-02",
+      "equity": 1113999.91,
+      "symbol": "STRATEGY"
+    },
+    {
+      "date": "2024-05-03",
+      "equity": 1113797.74,
+      "symbol": "STRATEGY"
+    },
+    {
+      "date": "2024-05-06",
+      "equity": 1113087.61,
+      "symbol": "STRATEGY"
+    },
+    {
+      "date": "2024-05-07",
+      "equity": 1111901.37,
+      "symbol": "STRATEGY"
+    },
+    {
+      "date": "2024-05-08",
+      "equity": 1110278.76,
+      "symbol": "STRATEGY"
+    },
+    {
+      "date": "2024-05-09",
+      "equity": 1108266.69,
+      "symbol": "STRATEGY"
+    },
+    {
+      "date": "2024-05-10",
+      "equity": 1105918.44,
+      "symbol": "STRATEGY"
+    },
+    {
+      "date": "2024-05-13",
+      "equity": 1103292.69,
+      "symbol": "STRATEGY"
+    },
+    {
+      "date": "2024-05-14",
+      "equity": 1100452.59,
+      "symbol": "STRATEGY"
+    },
+    {
+      "date": "2024-05-15",
+      "equity": 1097464.68,
+      "symbol": "STRATEGY"
+    },
+    {
+      "date": "2024-05-16",
+      "equity": 1094397.88,
+      "symbol": "STRATEGY"
+    },
+    {
+      "date": "2024-05-17",
+      "equity": 1091322.44,
+      "symbol": "STRATEGY"
+    },
+    {
+      "date": "2024-05-20",
+      "equity": 1088308.94,
+      "symbol": "STRATEGY"
+    },
+    {
+      "date": "2024-05-21",
+      "equity": 1085427.33,
+      "symbol": "STRATEGY"
+    },
+    {
+      "date": "2024-05-22",
+      "equity": 1082746.0,
+      "symbol": "STRATEGY"
+    },
+    {
+      "date": "2024-05-23",
+      "equity": 1080330.95,
+      "symbol": "STRATEGY"
+    },
+    {
+      "date": "2024-05-24",
+      "equity": 1078245.02,
+      "symbol": "STRATEGY"
+    },
+    {
+      "date": "2024-05-27",
+      "equity": 1076547.22,
+      "symbol": "STRATEGY"
+    },
+    {
+      "date": "2024-05-28",
+      "equity": 1075292.05,
+      "symbol": "STRATEGY"
+    },
+    {
+      "date": "2024-05-29",
+      "equity": 1074529.01,
+      "symbol": "STRATEGY"
+    },
+    {
+      "date": "2024-05-30",
+      "equity": 1074302.09,
+      "symbol": "STRATEGY"
+    },
+    {
+      "date": "2024-05-31",
+      "equity": 1074649.38,
+      "symbol": "STRATEGY"
+    },
+    {
+      "date": "2024-06-03",
+      "equity": 1075602.66,
+      "symbol": "STRATEGY"
+    },
+    {
+      "date": "2024-06-04",
+      "equity": 1077187.13,
+      "symbol": "STRATEGY"
+    },
+    {
+      "date": "2024-06-05",
+      "equity": 1079421.13,
+      "symbol": "STRATEGY"
+    },
+    {
+      "date": "2024-06-06",
+      "equity": 1082315.86,
+      "symbol": "STRATEGY"
+    },
+    {
+      "date": "2024-06-07",
+      "equity": 1085875.26,
+      "symbol": "STRATEGY"
+    },
+    {
+      "date": "2024-06-10",
+      "equity": 1090095.76,
+      "symbol": "STRATEGY"
+    },
+    {
+      "date": "2024-06-11",
+      "equity": 1094966.19,
+      "symbol": "STRATEGY"
+    },
+    {
+      "date": "2024-06-12",
+      "equity": 1100467.66,
+      "symbol": "STRATEGY"
+    },
+    {
+      "date": "2024-06-13",
+      "equity": 1106573.52,
+      "symbol": "STRATEGY"
+    },
+    {
+      "date": "2024-06-14",
+      "equity": 1113249.3,
+      "symbol": "STRATEGY"
+    },
+    {
+      "date": "2024-06-17",
+      "equity": 1120452.82,
+      "symbol": "STRATEGY"
+    },
+    {
+      "date": "2024-06-18",
+      "equity": 1128134.23,
+      "symbol": "STRATEGY"
+    },
+    {
+      "date": "2024-06-19",
+      "equity": 1136236.26,
+      "symbol": "STRATEGY"
+    },
+    {
+      "date": "2024-06-20",
+      "equity": 1144694.44,
+      "symbol": "STRATEGY"
+    },
+    {
+      "date": "2024-06-21",
+      "equity": 1153437.56,
+      "symbol": "STRATEGY"
+    },
+    {
+      "date": "2024-06-24",
+      "equity": 1162388.1,
+      "symbol": "STRATEGY"
+    },
+    {
+      "date": "2024-06-25",
+      "equity": 1171462.91,
+      "symbol": "STRATEGY"
+    },
+    {
+      "date": "2024-06-26",
+      "equity": 1180573.93,
+      "symbol": "STRATEGY"
+    },
+    {
+      "date": "2024-06-27",
+      "equity": 1189629.14,
+      "symbol": "STRATEGY"
+    },
+    {
+      "date": "2024-06-28",
+      "equity": 1198533.53,
+      "symbol": "STRATEGY"
+    },
+    {
+      "date": "2024-07-01",
+      "equity": 1207190.32,
+      "symbol": "STRATEGY"
+    },
+    {
+      "date": "2024-07-02",
+      "equity": 1215502.2,
+      "symbol": "STRATEGY"
+    },
+    {
+      "date": "2024-07-03",
+      "equity": 1223372.75,
+      "symbol": "STRATEGY"
+    },
+    {
+      "date": "2024-07-04",
+      "equity": 1230707.88,
+      "symbol": "STRATEGY"
+    },
+    {
+      "date": "2024-07-05",
+      "equity": 1237417.37,
+      "symbol": "STRATEGY"
+    },
+    {
+      "date": "2024-07-08",
+      "equity": 1243416.35,
+      "symbol": "STRATEGY"
+    },
+    {
+      "date": "2024-07-09",
+      "equity": 1248626.85,
+      "symbol": "STRATEGY"
+    },
+    {
+      "date": "2024-07-10",
+      "equity": 1252979.25,
+      "symbol": "STRATEGY"
+    },
+    {
+      "date": "2024-07-11",
+      "equity": 1256413.6,
+      "symbol": "STRATEGY"
+    },
+    {
+      "date": "2024-07-12",
+      "equity": 1258880.82,
+      "symbol": "STRATEGY"
+    },
+    {
+      "date": "2024-07-15",
+      "equity": 1260343.76,
+      "symbol": "STRATEGY"
+    },
+    {
+      "date": "2024-07-16",
+      "equity": 1260777.94,
+      "symbol": "STRATEGY"
+    },
+    {
+      "date": "2024-07-17",
+      "equity": 1260172.16,
+      "symbol": "STRATEGY"
+    },
+    {
+      "date": "2024-07-18",
+      "equity": 1258528.79,
+      "symbol": "STRATEGY"
+    },
+    {
+      "date": "2024-07-19",
+      "equity": 1255863.78,
+      "symbol": "STRATEGY"
+    },
+    {
+      "date": "2024-07-22",
+      "equity": 1252206.42,
+      "symbol": "STRATEGY"
+    },
+    {
+      "date": "2024-07-23",
+      "equity": 1247598.81,
+      "symbol": "STRATEGY"
+    },
+    {
+      "date": "2024-07-24",
+      "equity": 1242095.1,
+      "symbol": "STRATEGY"
+    },
+    {
+      "date": "2024-07-25",
+      "equity": 1235760.5,
+      "symbol": "STRATEGY"
+    },
+    {
+      "date": "2024-07-26",
+      "equity": 1228670.07,
+      "symbol": "STRATEGY"
+    },
+    {
+      "date": "2024-07-29",
+      "equity": 1220907.35,
+      "symbol": "STRATEGY"
+    },
+    {
+      "date": "2024-07-30",
+      "equity": 1212562.97,
+      "symbol": "STRATEGY"
+    },
+    {
+      "date": "2024-07-31",
+      "equity": 1203733.03,
+      "symbol": "STRATEGY"
+    },
+    {
+      "date": "2024-08-01",
+      "equity": 1194517.58,
+      "symbol": "STRATEGY"
+    },
+    {
+      "date": "2024-08-02",
+      "equity": 1185019.04,
+      "symbol": "STRATEGY"
+    },
+    {
+      "date": "2024-08-05",
+      "equity": 1175340.72,
+      "symbol": "STRATEGY"
+    },
+    {
+      "date": "2024-08-06",
+      "equity": 1165585.36,
+      "symbol": "STRATEGY"
+    },
+    {
+      "date": "2024-08-07",
+      "equity": 1155853.83,
+      "symbol": "STRATEGY"
+    },
+    {
+      "date": "2024-08-08",
+      "equity": 1146243.9,
+      "symbol": "STRATEGY"
+    },
+    {
+      "date": "2024-08-09",
+      "equity": 1136849.23,
+      "symbol": "STRATEGY"
+    },
+    {
+      "date": "2024-08-12",
+      "equity": 1127758.44,
+      "symbol": "STRATEGY"
+    },
+    {
+      "date": "2024-08-13",
+      "equity": 1119054.33,
+      "symbol": "STRATEGY"
+    },
+    {
+      "date": "2024-08-14",
+      "equity": 1110813.28,
+      "symbol": "STRATEGY"
+    },
+    {
+      "date": "2024-08-15",
+      "equity": 1103104.77,
+      "symbol": "STRATEGY"
+    },
+    {
+      "date": "2024-08-16",
+      "equity": 1095991.02,
+      "symbol": "STRATEGY"
+    },
+    {
+      "date": "2024-08-19",
+      "equity": 1089526.74,
+      "symbol": "STRATEGY"
+    },
+    {
+      "date": "2024-08-20",
+      "equity": 1083758.96,
+      "symbol": "STRATEGY"
+    },
+    {
+      "date": "2024-08-21",
+      "equity": 1078727.0,
+      "symbol": "STRATEGY"
+    },
+    {
+      "date": "2024-08-22",
+      "equity": 1074462.42,
+      "symbol": "STRATEGY"
+    },
+    {
+      "date": "2024-08-23",
+      "equity": 1070989.11,
+      "symbol": "STRATEGY"
+    },
+    {
+      "date": "2024-08-26",
+      "equity": 1068323.3,
+      "symbol": "STRATEGY"
+    },
+    {
+      "date": "2024-08-27",
+      "equity": 1066473.73,
+      "symbol": "STRATEGY"
+    },
+    {
+      "date": "2024-08-28",
+      "equity": 1065441.76,
+      "symbol": "STRATEGY"
+    },
+    {
+      "date": "2024-08-29",
+      "equity": 1065221.48,
+      "symbol": "STRATEGY"
+    },
+    {
+      "date": "2024-08-30",
+      "equity": 1065799.89,
+      "symbol": "STRATEGY"
+    },
+    {
+      "date": "2024-09-02",
+      "equity": 1067157.07,
+      "symbol": "STRATEGY"
+    },
+    {
+      "date": "2024-09-03",
+      "equity": 1069266.31,
+      "symbol": "STRATEGY"
+    },
+    {
+      "date": "2024-09-04",
+      "equity": 1072094.36,
+      "symbol": "STRATEGY"
+    },
+    {
+      "date": "2024-09-05",
+      "equity": 1075601.62,
+      "symbol": "STRATEGY"
+    },
+    {
+      "date": "2024-09-06",
+      "equity": 1079742.4,
+      "symbol": "STRATEGY"
+    },
+    {
+      "date": "2024-09-09",
+      "equity": 1084465.21,
+      "symbol": "STRATEGY"
+    }
+  ],
+  "trades": [
+    {
+      "date": "2024-01-02",
+      "symbol": "AAPL",
+      "side": "BUY",
+      "quantity": 20,
+      "price": 185.0,
+      "pnl": 85.0,
+      "fee": 1.25
+    },
+    {
+      "date": "2024-01-10",
+      "symbol": "MSFT",
+      "side": "BUY",
+      "quantity": 25,
+      "price": 375.93,
+      "pnl": 110.5,
+      "fee": 1.25
+    },
+    {
+      "date": "2024-01-18",
+      "symbol": "NVDA",
+      "side": "SELL",
+      "quantity": -30,
+      "price": 48.23,
+      "pnl": 136.0,
+      "fee": 1.25
+    },
+    {
+      "date": "2024-01-26",
+      "symbol": "SPY",
+      "side": "BUY",
+      "quantity": 35,
+      "price": 473.2,
+      "pnl": -62.0,
+      "fee": 1.25
+    },
+    {
+      "date": "2024-02-05",
+      "symbol": "AAPL",
+      "side": "BUY",
+      "quantity": 40,
+      "price": 186.56,
+      "pnl": 110.5,
+      "fee": 1.25
+    },
+    {
+      "date": "2024-02-13",
+      "symbol": "MSFT",
+      "side": "SELL",
+      "quantity": -20,
+      "price": 379.5,
+      "pnl": 136.0,
+      "fee": 1.25
+    },
+    {
+      "date": "2024-02-21",
+      "symbol": "NVDA",
+      "side": "BUY",
+      "quantity": 25,
+      "price": 48.71,
+      "pnl": 85.0,
+      "fee": 1.25
+    },
+    {
+      "date": "2024-02-29",
+      "symbol": "SPY",
+      "side": "BUY",
+      "quantity": 30,
+      "price": 477.86,
+      "pnl": -80.6,
+      "fee": 1.25
+    },
+    {
+      "date": "2024-03-08",
+      "symbol": "AAPL",
+      "side": "SELL",
+      "quantity": -35,
+      "price": 188.25,
+      "pnl": 136.0,
+      "fee": 1.25
+    },
+    {
+      "date": "2024-03-18",
+      "symbol": "MSFT",
+      "side": "BUY",
+      "quantity": 40,
+      "price": 382.45,
+      "pnl": 85.0,
+      "fee": 1.25
+    },
+    {
+      "date": "2024-03-26",
+      "symbol": "NVDA",
+      "side": "BUY",
+      "quantity": 20,
+      "price": 49.0,
+      "pnl": 110.5,
+      "fee": 1.25
+    },
+    {
+      "date": "2024-04-03",
+      "symbol": "SPY",
+      "side": "SELL",
+      "quantity": -25,
+      "price": 479.68,
+      "pnl": -99.2,
+      "fee": 1.25
+    },
+    {
+      "date": "2024-04-11",
+      "symbol": "AAPL",
+      "side": "BUY",
+      "quantity": 30,
+      "price": 188.52,
+      "pnl": 85.0,
+      "fee": 1.25
+    },
+    {
+      "date": "2024-04-19",
+      "symbol": "MSFT",
+      "side": "BUY",
+      "quantity": 35,
+      "price": 382.03,
+      "pnl": 110.5,
+      "fee": 1.25
+    },
+    {
+      "date": "2024-04-29",
+      "symbol": "NVDA",
+      "side": "SELL",
+      "quantity": -40,
+      "price": 48.83,
+      "pnl": 136.0,
+      "fee": 1.25
+    },
+    {
+      "date": "2024-05-07",
+      "symbol": "SPY",
+      "side": "BUY",
+      "quantity": 20,
+      "price": 476.94,
+      "pnl": -62.0,
+      "fee": 1.25
+    },
+    {
+      "date": "2024-05-15",
+      "symbol": "AAPL",
+      "side": "BUY",
+      "quantity": 25,
+      "price": 187.09,
+      "pnl": 110.5,
+      "fee": 1.25
+    },
+    {
+      "date": "2024-05-23",
+      "symbol": "MSFT",
+      "side": "SELL",
+      "quantity": -30,
+      "price": 378.62,
+      "pnl": 136.0,
+      "fee": 1.25
+    },
+    {
+      "date": "2024-05-31",
+      "symbol": "NVDA",
+      "side": "BUY",
+      "quantity": 35,
+      "price": 48.35,
+      "pnl": 85.0,
+      "fee": 1.25
+    },
+    {
+      "date": "2024-06-10",
+      "symbol": "SPY",
+      "side": "BUY",
+      "quantity": 40,
+      "price": 472.18,
+      "pnl": -80.6,
+      "fee": 1.25
+    },
+    {
+      "date": "2024-06-18",
+      "symbol": "AAPL",
+      "side": "SELL",
+      "quantity": -20,
+      "price": 185.3,
+      "pnl": 136.0,
+      "fee": 1.25
+    },
+    {
+      "date": "2024-06-26",
+      "symbol": "MSFT",
+      "side": "BUY",
+      "quantity": 25,
+      "price": 375.36,
+      "pnl": 85.0,
+      "fee": 1.25
+    },
+    {
+      "date": "2024-07-04",
+      "symbol": "NVDA",
+      "side": "BUY",
+      "quantity": 30,
+      "price": 48.01,
+      "pnl": 110.5,
+      "fee": 1.25
+    },
+    {
+      "date": "2024-07-12",
+      "symbol": "SPY",
+      "side": "SELL",
+      "quantity": -35,
+      "price": 469.78,
+      "pnl": -99.2,
+      "fee": 1.25
+    },
+    {
+      "date": "2024-07-22",
+      "symbol": "AAPL",
+      "side": "BUY",
+      "quantity": 40,
+      "price": 184.78,
+      "pnl": 85.0,
+      "fee": 1.25
+    },
+    {
+      "date": "2024-07-30",
+      "symbol": "MSFT",
+      "side": "BUY",
+      "quantity": 20,
+      "price": 375.24,
+      "pnl": 110.5,
+      "fee": 1.25
+    },
+    {
+      "date": "2024-08-07",
+      "symbol": "NVDA",
+      "side": "SELL",
+      "quantity": -25,
+      "price": 48.12,
+      "pnl": 136.0,
+      "fee": 1.25
+    },
+    {
+      "date": "2024-08-15",
+      "symbol": "SPY",
+      "side": "BUY",
+      "quantity": 30,
+      "price": 471.89,
+      "pnl": -62.0,
+      "fee": 1.25
+    },
+    {
+      "date": "2024-08-23",
+      "symbol": "AAPL",
+      "side": "BUY",
+      "quantity": 35,
+      "price": 185.99,
+      "pnl": 110.5,
+      "fee": 1.25
+    },
+    {
+      "date": "2024-09-02",
+      "symbol": "MSFT",
+      "side": "SELL",
+      "quantity": -40,
+      "price": 378.33,
+      "pnl": 136.0,
+      "fee": 1.25
+    }
+  ],
+  "positions": [
+    {
+      "symbol": "AAPL",
+      "quantity": 120,
+      "avgCost": 178.4,
+      "marketValue": 22860.0,
+      "price": 190.5
+    },
+    {
+      "symbol": "MSFT",
+      "quantity": 80,
+      "avgCost": 360.0,
+      "marketValue": 31200.0,
+      "price": 390.0
+    },
+    {
+      "symbol": "NVDA",
+      "quantity": 150,
+      "avgCost": 45.2,
+      "marketValue": 13200.0,
+      "price": 88.0
+    },
+    {
+      "symbol": "SPY",
+      "quantity": 40,
+      "avgCost": 468.0,
+      "marketValue": 20120.0,
+      "price": 503.0
+    },
+    {
+      "symbol": "BTC",
+      "quantity": 0.35,
+      "avgCost": 42000.0,
+      "marketValue": 22750.0,
+      "price": 65000.0
+    }
+  ]
+}

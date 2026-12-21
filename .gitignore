@@ -1,0 +1,38 @@
+# Xcode
+DerivedData/
+build/
+build-release/
+*.xcuserstate
+*.xcuserdata/
+xcuserdata/
+*.moved-aside
+*.hmap
+*.ipa
+*.dSYM.zip
+*.dSYM
+
+# SwiftPM
+.build/
+.swiftpm/
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Secrets and local settings
+.env
+.env.*
+*.pem
+Secrets.plist
+local-settings.json
+
+# Packaging
+dist/
+*.dmg
+*.zip
+!SampleData/**
+
+# Python
+__pycache__/
+.venv/
