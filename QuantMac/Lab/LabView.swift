@@ -299,19 +299,30 @@ struct LabScreen: View {
 private struct ResultHelp: View {
     let run: Simulation
     let width: Int
+
+    private var growthText: String {
+        let total = percent(run.total)
+        let annual = percent(run.cagr)
+        return "期末资产包含现金和仍持有的仓位。总回报为 \(total)，把增长平均分到每一年并按复利计算，就得到年化收益 \(annual)。"
+    }
+
+    private var drawdownText: String {
+        let bottom = run.equity[run.trough]
+        let peak = bottom / (1 + run.worst)
+        let rebound = percent(-run.worst / (1 + run.worst))
+        return """
+        最大回撤是从前高到随后低点的最大跌幅。本次从 \(dollars(peak)) 跌至 \(dollars(bottom))，\
+        跌幅 \(percent(-run.worst))。要回到前高，需从低点上涨 \(rebound)。
+        """
+    }
+
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
             Text(run.label(width) + " · 如何阅读").font(.headline)
             Text(run.rule.detail)
-            Text(
-                "期末资产包含现金和仍持有的仓位。总回报为 " + percent(run.total) + "，把增长平均分到每一年并按复利计算，就得到年化收益 " + percent(run.cagr)
-                    + "。")
+            Text(verbatim: growthText)
             if run.worst < 0 {
-                let bottom = run.equity[run.trough]
-                Text(
-                    "最大回撤是从前高到随后低点的最大跌幅。本次从 " + dollars(bottom / (1 + run.worst)) + " 跌至 " + dollars(bottom)
-                        + "，跌幅 " + percent(-run.worst) + "。要回到前高，需从低点上涨 " + percent(-run.worst / (1 + run.worst))
-                        + "。")
+                Text(verbatim: drawdownText)
             }
             Text("波动率衡量每日涨跌的分散程度。夏普比率衡量每单位波动换来的平均超额收益，这里按无风险利率为零计算。")
             Text("订单数包含买和卖。未卖出时没有已实现盈亏，不能把订单数当作完整交易次数。")
