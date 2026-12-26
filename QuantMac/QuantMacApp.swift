@@ -2,7 +2,7 @@ import SwiftUI
 
 @main
 struct QuantMacApp: App {
-    @State private var model = AppModel()
+    @ViewState private var model = AppModel()
 
     init() {
         if CommandLine.arguments.contains("--headless-verify") {
@@ -11,12 +11,12 @@ struct QuantMacApp: App {
     }
 
     var body: some Scene {
-        WindowGroup("QuantMac") {
+        Window("QuantMac", id: "main") {
             ContentView()
                 .environment(model)
-                .frame(minWidth: 1120, minHeight: 720)
+                .frame(minWidth: 1060, minHeight: 660)
         }
-        .defaultSize(width: 1320, height: 860)
+        .defaultSize(width: 1260, height: 820)
         .commands {
             CommandGroup(replacing: .newItem) {}
             CommandMenu("数据") {
@@ -24,8 +24,10 @@ struct QuantMacApp: App {
                     model.loadSampleData()
                 }
                 .keyboardShortcut("o", modifiers: [.command, .shift])
-                Button("刷新行情") {
-                    Task { await model.refreshQuotes() }
+                Button(model.selection.isLab ? "更新日线" : "刷新行情") {
+                    Task {
+                        if model.selection.isLab { await model.lab.update() } else { await model.refreshQuotes() }
+                    }
                 }
                 .keyboardShortcut("r", modifiers: [.command])
             }

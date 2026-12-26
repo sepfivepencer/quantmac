@@ -78,3 +78,6 @@ func signedColor(_ value: Double?) -> Color {
     if value < 0 { return Theme.danger }
     return Theme.text
 }
+
+// Use the property wrapper on SDKs where the optional State macro needs full Xcode.
+typealias ViewState<Value> = SwiftUI.State<Value>

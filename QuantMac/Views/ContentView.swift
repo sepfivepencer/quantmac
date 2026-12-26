@@ -3,19 +3,18 @@ import UniformTypeIdentifiers
 
 struct ContentView: View {
     @Environment(AppModel.self) private var model
-    @State private var importerPresented = false
+    @ViewState private var importerPresented = false
 
     var body: some View {
-        @Bindable var model = model
         NavigationSplitView {
             sidebar
         } detail: {
             VStack(spacing: 0) {
-                toolbar
+                if model.selection.isLab { LabBar(lab: model.lab, section: model.selection) } else { toolbar }
                 Divider().overlay(Theme.cardStroke)
                 detail
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
-                statusBar
+                if model.selection.isLab { LabFoot(lab: model.lab) } else { statusBar }
             }
             .background(Theme.bg)
         }
@@ -34,13 +33,10 @@ struct ContentView: View {
                 }
             case .failure(let error):
                 model.errorMessage = error.localizedDescription
+                if model.selection.isLab { model.lab.error = error.localizedDescription }
             }
         }
-        .onAppear {
-            if model.dataset == nil {
-                model.loadSampleData()
-            }
-        }
+        .task { await model.lab.load() }
     }
 
     private var importTypes: [UTType] {
@@ -51,7 +47,6 @@ struct ContentView: View {
     }
 
     private var sidebar: some View {
-        @Bindable var model = model
         return VStack(alignment: .leading, spacing: 0) {
             HStack(spacing: 10) {
                 RoundedRectangle(cornerRadius: 8, style: .continuous)
@@ -73,22 +68,13 @@ struct ContentView: View {
             .padding(.horizontal, 16)
             .padding(.vertical, 18)
 
-            List(SidebarItem.allCases, selection: $model.selection) { item in
-                Label {
-                    VStack(alignment: .leading, spacing: 1) {
-                        Text(item.title)
-                        Text(item.english)
-                            .font(.system(size: 10, design: .monospaced))
-                            .foregroundStyle(Theme.muted)
-                    }
-                } icon: {
-                    Image(systemName: item.symbol)
-                }
-                .tag(item)
+            ScrollView {
+                VStack(alignment: .leading, spacing: 3) {
+                    sidebarGroup("策略实验", SidebarItem.allCases.filter(\.isLab))
+                    sidebarGroup("导入报告", [.overview, .import, .performance, .blotter, .positions, .rolling])
+                    sidebarGroup("工具", [.quotes, .agent, .settings])
+                }.padding(.horizontal, 10)
             }
-            .listStyle(.sidebar)
-            .scrollContentBackground(.hidden)
-
             Spacer()
             Text("研究工具，不构成投资建议")
                 .font(.system(size: 10))
@@ -96,7 +82,33 @@ struct ContentView: View {
                 .padding(16)
         }
         .background(Theme.sidebar)
-        .navigationSplitViewColumnWidth(min: 210, ideal: 230, max: 260)
+        .navigationSplitViewColumnWidth(min: 178, ideal: 192, max: 236)
+    }
+
+    private func sidebarGroup(_ name: String, _ items: [SidebarItem]) -> some View {
+        Group {
+            Text(name).font(.system(size: 11, weight: .semibold))
+                .foregroundStyle(Theme.muted).padding(.leading, 10).padding(.top, 10).padding(.bottom, 3)
+            ForEach(items) { item in
+                let selected = item == model.selection
+                Button {
+                    model.selection = item
+                } label: {
+                    HStack(spacing: 10) {
+                        Image(systemName: item.symbol).frame(width: 18)
+                            .foregroundStyle(selected ? Theme.accent : Theme.muted)
+                        Text(item.title).fontWeight(selected ? .semibold : .regular)
+                        Spacer()
+                    }.padding(.horizontal, 10).frame(height: 31)
+                        .foregroundStyle(selected ? Theme.accent : Theme.text)
+                        .background(
+                            selected ? Theme.accent.opacity(0.14) : Color.clear,
+                            in: RoundedRectangle(cornerRadius: 7)
+                        )
+                        .contentShape(Rectangle())
+                }.buttonStyle(.plain).accessibilityAddTraits(selected ? .isSelected : [])
+            }
+        }
     }
 
     private var toolbar: some View {
@@ -134,6 +146,7 @@ struct ContentView: View {
     @ViewBuilder
     private var detail: some View {
         switch model.selection {
+        case .lab, .candles, .evidence, .paper, .journal: LabScreen(lab: model.lab, section: model.selection)
         case .overview: OverviewView()
         case .import: ImportView(importerPresented: $importerPresented)
         case .performance: PerformanceView()

@@ -141,14 +141,18 @@ enum DatasetImporter {
         let process = Process()
         process.executableURL = URL(fileURLWithPath: "/usr/bin/unzip")
         process.arguments = ["-qq", "-o", url.path, "-d", dest.path]
-        let err = Pipe()
-        process.standardError = err
-        try process.run()
-        process.waitUntilExit()
-        if process.terminationStatus != 0 {
-            throw QuantError.parseFailed("无法解压 Excel 文件。")
+        process.standardError = FileHandle.nullDevice
+        do {
+            try process.run()
+            process.waitUntilExit()
+            guard process.terminationStatus == 0 else {
+                throw QuantError.parseFailed("无法解压 Excel 文件。")
+            }
+            return dest
+        } catch {
+            try? FileManager.default.removeItem(at: dest)
+            throw error
         }
-        return dest
     }
 
     private static func worksheetPaths(in root: URL) -> [(name: String, url: URL)] {

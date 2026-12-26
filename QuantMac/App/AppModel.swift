@@ -4,7 +4,8 @@ import SwiftUI
 @MainActor
 @Observable
 final class AppModel {
-    var selection: SidebarItem = .overview
+    let lab = LabModel()
+    var selection: SidebarItem = .lab
     var dataset: ImportedDataset?
     var metrics: PerformanceMetrics?
     var rolling: [RollingMetricRow] = []
@@ -30,7 +31,9 @@ final class AppModel {
     init() {
         loadSettings()
         detectedCLIs = AgentCLI.detectInstalled()
-        if agentCommand.isEmpty, let first = detectedCLIs.first {
+        if agentCommand.isEmpty,
+            let first = detectedCLIs.first(where: { $0.name == "codex" }) ?? detectedCLIs.first
+        {
             agentCommand = first.path
             statusMessage = "检测到本地 CLI：\(first.name)。可在设置中更改。"
         }
@@ -42,8 +45,9 @@ final class AppModel {
         agentArguments = defaults.string(forKey: "agentArguments") ?? ""
         alphaVantageKey = defaults.string(forKey: "alphaVantageKey") ?? ""
         if let data = defaults.data(forKey: "watchlist"),
-           let saved = try? JSONDecoder().decode([WatchlistItem].self, from: data),
-           !saved.isEmpty {
+            let saved = try? JSONDecoder().decode([WatchlistItem].self, from: data),
+            !saved.isEmpty
+        {
             watchlist = saved
         }
     }
@@ -69,7 +73,8 @@ final class AppModel {
             let loaded = try DatasetImporter.load(url: url)
             apply(dataset: loaded)
             lastImportPath = url.path
-            statusMessage = "已导入 \(loaded.sourceName)：净值 \(loaded.equity.count) 点，成交 \(loaded.trades.count) 笔，持仓 \(loaded.positions.count) 条。"
+            statusMessage =
+                "已导入 \(loaded.sourceName)：净值 \(loaded.equity.count) 点，成交 \(loaded.trades.count) 笔，持仓 \(loaded.positions.count) 条。"
             selection = .overview
         } catch {
             errorMessage = error.localizedDescription
@@ -82,7 +87,8 @@ final class AppModel {
         let candidates = [
             Bundle.main.url(forResource: "strategy_report", withExtension: "json", subdirectory: "SampleData"),
             Bundle.main.resourceURL?.appendingPathComponent("SampleData/strategy_report.json"),
-            URL(fileURLWithPath: FileManager.default.currentDirectoryPath).appendingPathComponent("SampleData/strategy_report.json")
+            URL(fileURLWithPath: FileManager.default.currentDirectoryPath).appendingPathComponent(
+                "SampleData/strategy_report.json"),
         ].compactMap { $0 }
 
         if let url = candidates.first(where: { FileManager.default.fileExists(atPath: $0.path) }) {
@@ -105,7 +111,8 @@ final class AppModel {
         let result = PerformanceEngine.analyze(dataset: dataset, riskFreeRate: riskFreeRate)
         metrics = result.metrics
         rolling = result.rolling
-        agentPromptPreview = AgentCLI.buildPrompt(dataset: dataset, metrics: result.metrics, rolling: result.rolling, quotes: quotes)
+        agentPromptPreview = AgentCLI.buildPrompt(
+            dataset: dataset, metrics: result.metrics, rolling: result.rolling, quotes: quotes)
     }
 
     func recompute() {
@@ -128,7 +135,8 @@ final class AppModel {
         if ok == 0 {
             errorMessage = snapshots.compactMap(\.error).first ?? "未能获取任何报价。"
         }
-        agentPromptPreview = AgentCLI.buildPrompt(dataset: dataset, metrics: metrics, rolling: rolling, quotes: quotes)
+        agentPromptPreview = AgentCLI.buildPrompt(
+            dataset: dataset, metrics: metrics, rolling: rolling, quotes: quotes)
     }
 
     func addWatchSymbol() {
@@ -171,8 +179,7 @@ final class AppModel {
         }
         isBusy = true
         statusMessage = "正在调用本地 Agent CLI…"
-        let prompt = AgentCLI.buildPrompt(dataset: dataset, metrics: metrics, rolling: rolling, quotes: quotes)
-        agentPromptPreview = prompt
+        let prompt = agentPromptPreview
         let args = agentArguments
         let cmd = agentCommand
         do {
@@ -192,10 +199,10 @@ final class AppModel {
 
 enum SampleData {
     static let embeddedJSON = """
-    {
-      "equity": [],
-      "trades": [],
-      "positions": []
-    }
-    """
+        {
+          "equity": [],
+          "trades": [],
+          "positions": []
+        }
+        """
 }

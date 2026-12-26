@@ -7,6 +7,15 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		109B1611D04830FC515D284F /* Report.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3B4D6994FC8CD02160C7E7A9 /* Report.swift */; };
+		7A8871900CBD4C5ED1099739 /* Plots.swift in Sources */ = {isa = PBXBuildFile; fileRef = EBF59E4D8DA0C162B1153CC8 /* Plots.swift */; };
+		7A3939A349812CCD94BB1AFF /* Paper.swift in Sources */ = {isa = PBXBuildFile; fileRef = 306CE22D0AE88D4F3016104F /* Paper.swift */; };
+		92F364F5D4539DDAC1BBB495 /* Market.swift in Sources */ = {isa = PBXBuildFile; fileRef = FBD9360A268902F6B26E9995 /* Market.swift */; };
+		AE8EFE85CF272B945E2797DF /* LabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F300288EE67792ECEB744FFA /* LabView.swift */; };
+		A67A24594BC5CA1E354D285A /* LabModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 391E20A046A76228E6BC90C1 /* LabModel.swift */; };
+		200F9EB7C10AEDBB0FFF3746 /* Engine.swift in Sources */ = {isa = PBXBuildFile; fileRef = DF180C2635821E854B3DF9D0 /* Engine.swift */; };
+		50949BE2D9DB1084BCBB8C23 /* Context.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2F03532E87F6DE73F9A9761F /* Context.swift */; };
+		235C429A62582D81E2B6718E /* AccountScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 085800FE1B8F4BF092ACBC08 /* AccountScreen.swift */; };
 		006C2B8D4647C72406D02FD3 /* CSVParser.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2118DB7339FAB237761F7FD9 /* CSVParser.swift */; };
 		161EDCC43C1EF9DDF74ED8C4 /* QuantMacApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1FCD914AE899198DB694D62F /* QuantMacApp.swift */; };
 		24E4C32F462E35EDA92B0C77 /* QuotesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C991FF41BB2962E293A3C99F /* QuotesView.swift */; };
@@ -31,6 +40,15 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		3B4D6994FC8CD02160C7E7A9 /* Report.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Report.swift; sourceTree = "<group>"; };
+		EBF59E4D8DA0C162B1153CC8 /* Plots.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Plots.swift; sourceTree = "<group>"; };
+		306CE22D0AE88D4F3016104F /* Paper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Paper.swift; sourceTree = "<group>"; };
+		FBD9360A268902F6B26E9995 /* Market.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Market.swift; sourceTree = "<group>"; };
+		F300288EE67792ECEB744FFA /* LabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LabView.swift; sourceTree = "<group>"; };
+		391E20A046A76228E6BC90C1 /* LabModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LabModel.swift; sourceTree = "<group>"; };
+		DF180C2635821E854B3DF9D0 /* Engine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Engine.swift; sourceTree = "<group>"; };
+		2F03532E87F6DE73F9A9761F /* Context.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Context.swift; sourceTree = "<group>"; };
+		085800FE1B8F4BF092ACBC08 /* AccountScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AccountScreen.swift; sourceTree = "<group>"; };
 		0028164A193C1A8F1C1BFCA1 /* AgentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AgentView.swift; sourceTree = "<group>"; };
 		09083F87580F21C9DB3D1FA5 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
 		179132CA14D18191B2BECAB8 /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
@@ -58,6 +76,22 @@
 /* End PBXFileReference section */
 
 /* Begin PBXGroup section */
+		EFDCF466B553A06853A1B667 /* Lab */ = {
+			isa = PBXGroup;
+			children = (
+				085800FE1B8F4BF092ACBC08 /* AccountScreen.swift */,
+				2F03532E87F6DE73F9A9761F /* Context.swift */,
+				DF180C2635821E854B3DF9D0 /* Engine.swift */,
+				391E20A046A76228E6BC90C1 /* LabModel.swift */,
+				F300288EE67792ECEB744FFA /* LabView.swift */,
+				FBD9360A268902F6B26E9995 /* Market.swift */,
+				306CE22D0AE88D4F3016104F /* Paper.swift */,
+				EBF59E4D8DA0C162B1153CC8 /* Plots.swift */,
+				3B4D6994FC8CD02160C7E7A9 /* Report.swift */,
+			);
+			path = Lab;
+			sourceTree = "<group>";
+		};
 		3B1133CCAA98605F8632526F /* Import */ = {
 			isa = PBXGroup;
 			children = (
@@ -141,6 +175,7 @@
 				1FCD914AE899198DB694D62F /* QuantMacApp.swift */,
 				79AAF772D23F97EFCFA39285 /* Agent */,
 				9686B7167F73DF98B3C81FB4 /* Analysis */,
+				EFDCF466B553A06853A1B667 /* Lab */,
 				5753E2AB3DE04122910C0C41 /* App */,
 				3B1133CCAA98605F8632526F /* Import */,
 				928EADFC126796F8CB58F690 /* Market */,
@@ -255,6 +290,15 @@
 				4D455FA34F1D0DABE595D5BB /* SettingsView.swift in Sources */,
 				EC8823D89B11E187C1BFD47F /* TableMapper.swift in Sources */,
 				DF1850872EAE6800162A95B6 /* Theme.swift in Sources */,
+				109B1611D04830FC515D284F /* Report.swift in Sources */,
+				7A8871900CBD4C5ED1099739 /* Plots.swift in Sources */,
+				7A3939A349812CCD94BB1AFF /* Paper.swift in Sources */,
+				92F364F5D4539DDAC1BBB495 /* Market.swift in Sources */,
+				AE8EFE85CF272B945E2797DF /* LabView.swift in Sources */,
+				A67A24594BC5CA1E354D285A /* LabModel.swift in Sources */,
+				200F9EB7C10AEDBB0FFF3746 /* Engine.swift in Sources */,
+				50949BE2D9DB1084BCBB8C23 /* Context.swift in Sources */,
+				235C429A62582D81E2B6718E /* AccountScreen.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -266,14 +310,14 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				DEAD_CODE_STRIPPING = YES;
 				ENABLE_APP_SANDBOX = NO;
 				ENABLE_HARDENED_RUNTIME = NO;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = QuantMac/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../Frameworks";
-				MARKETING_VERSION = 1.0.0;
+				MARKETING_VERSION = 2.0.0;
 				PRODUCT_BUNDLE_IDENTIFIER = app.quantmac.desktop;
 				PRODUCT_NAME = QuantMac;
 				SDKROOT = macosx;
@@ -335,7 +379,7 @@
 				SDKROOT = macosx;
 				SWIFT_COMPILATION_MODE = wholemodule;
 				SWIFT_OPTIMIZATION_LEVEL = "-O";
-				SWIFT_VERSION = 5.9;
+				SWIFT_VERSION = 5.0;
 			};
 			name = Release;
 		};
@@ -344,14 +388,14 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				DEAD_CODE_STRIPPING = YES;
 				ENABLE_APP_SANDBOX = NO;
 				ENABLE_HARDENED_RUNTIME = NO;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = QuantMac/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../Frameworks";
-				MARKETING_VERSION = 1.0.0;
+				MARKETING_VERSION = 2.0.0;
 				PRODUCT_BUNDLE_IDENTIFIER = app.quantmac.desktop;
 				PRODUCT_NAME = QuantMac;
 				SDKROOT = macosx;
@@ -420,7 +464,7 @@
 				SDKROOT = macosx;
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
-				SWIFT_VERSION = 5.9;
+				SWIFT_VERSION = 5.0;
 			};
 			name = Debug;
 		};

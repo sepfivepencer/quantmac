@@ -41,7 +41,7 @@ enum QuoteService {
 
     static func fetchYahoo(symbol: String) async -> QuoteSnapshot {
         let encoded = symbol.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? symbol
-        guard let url = URL(string: "https://query1.finance.yahoo.com/v8/finance/chart/\(encoded)?interval=1d&range=5d") else {
+        guard let url = URL(string: "https://query1.finance.yahoo.com/v8/finance/chart/\(encoded)?interval=1d&range=1d") else {
             return failed(symbol: symbol, asset: .usEquity, source: stockSource, delay: stockDelay, message: "无效代码")
         }
         do {
@@ -55,7 +55,7 @@ enum QuoteService {
                 return failed(symbol: symbol, asset: .usEquity, source: stockSource, delay: stockDelay, message: "响应无法解析")
             }
             let price = double(meta["regularMarketPrice"])
-            let prev = double(meta["chartPreviousClose"]) ?? double(meta["previousClose"])
+            let prev = double(meta["regularMarketPreviousClose"]) ?? double(meta["previousClose"]) ?? double(meta["chartPreviousClose"])
             let change = (price != nil && prev != nil) ? price! - prev! : nil
             let changePct = (change != nil && prev != nil && prev != 0) ? change! / prev! : nil
             let ts = double(meta["regularMarketTime"]).map { Date(timeIntervalSince1970: $0) }
@@ -195,7 +195,7 @@ enum QuoteService {
     private static func get(_ url: URL) async throws -> Data {
         var request = URLRequest(url: url)
         request.timeoutInterval = 20
-        request.setValue("Mozilla/5.0 (Macintosh; Intel Mac OS X 14_0) QuantMac/1.0", forHTTPHeaderField: "User-Agent")
+        request.setValue("Mozilla/5.0 (Macintosh) QuantMac/2.0", forHTTPHeaderField: "User-Agent")
         request.setValue("application/json,text/csv,*/*", forHTTPHeaderField: "Accept")
         let (data, response) = try await URLSession.shared.data(for: request)
         if let http = response as? HTTPURLResponse, !(200...299).contains(http.statusCode) {

@@ -1,6 +1,8 @@
 import Foundation
 
 enum SidebarItem: String, CaseIterable, Identifiable, Hashable {
+    case lab, candles, evidence, paper, journal
+    var isLab: Bool { [.lab,.candles,.evidence,.paper,.journal].contains(self) }
     case overview
     case `import`
     case performance
@@ -15,6 +17,11 @@ enum SidebarItem: String, CaseIterable, Identifiable, Hashable {
 
     var title: String {
         switch self {
+        case .lab: return "策略对比"
+        case .candles: return "历史行情"
+        case .evidence: return "实验验证"
+        case .paper: return "模拟账户"
+        case .journal: return "收盘研究"
         case .overview: return "概览"
         case .import: return "导入"
         case .performance: return "绩效"
@@ -29,6 +36,11 @@ enum SidebarItem: String, CaseIterable, Identifiable, Hashable {
 
     var english: String {
         switch self {
+        case .lab: return "Backtest"
+        case .candles: return "OHLCV"
+        case .evidence: return "Validation"
+        case .paper: return "Paper"
+        case .journal: return "Daily"
         case .overview: return "Overview"
         case .import: return "Import"
         case .performance: return "Performance"
@@ -43,6 +55,11 @@ enum SidebarItem: String, CaseIterable, Identifiable, Hashable {
 
     var symbol: String {
         switch self {
+        case .lab: return "chart.line.uptrend.xyaxis"
+        case .candles: return "chart.bar.xaxis"
+        case .evidence: return "checkmark.seal"
+        case .paper: return "wallet.bifold"
+        case .journal: return "doc.text.magnifyingglass"
         case .overview: return "square.grid.2x2"
         case .import: return "square.and.arrow.down"
         case .performance: return "chart.xyaxis.line"

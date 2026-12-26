@@ -8,7 +8,7 @@ struct AgentView: View {
         VStack(alignment: .leading, spacing: 14) {
             SectionHeader(
                 title: "本地 Agent CLI",
-                subtitle: "把当前数据摘要和分析表通过标准输入发给本机命令，并显示返回结果。不会内置任何密钥。"
+                subtitle: "把当前数据摘要和分析表通过标准输入发给本机命令，并显示返回结果。外部工具可能联网或收费，请先核对下方内容。"
             )
 
             HStack {
@@ -19,12 +19,21 @@ struct AgentView: View {
                 TextField("参数，如 -p 或 run llama3.2", text: $model.agentArguments)
                     .textFieldStyle(.roundedBorder)
                 Button("检测 CLI") { model.detectCLIs() }
+                Button("填入回测") {
+                    model.agentPromptPreview =
+                        model.lab.daily + "\n\n" + (model.lab.experiment?.markdown ?? "")
+                        + "\n\n请核查假设与风险，列出反例和可复现实验。仅分析，不执行交易。"
+                }.disabled(model.lab.experiment == nil)
                 Button("发送分析") {
                     Task { await model.runAgent() }
                 }
                 .buttonStyle(.borderedProminent)
+                .disabled(model.isBusy || model.agentPromptPreview.isEmpty)
             }
 
+            if model.agentCommand.hasSuffix("codex") && model.agentArguments.isEmpty {
+                Text("空参数使用 exec 只读模式。发送将调用本机已登录的服务，可能消耗用量。").foregroundStyle(Theme.gold)
+            }
             if model.detectedCLIs.isEmpty {
                 Text("未检测到常见 CLI。请安装后重试，或在上方填写可执行路径。未配置时会明确失败。")
                     .font(.system(size: 12))
@@ -65,12 +74,14 @@ struct AgentView: View {
         .padding(22)
         .background(Theme.bg)
         .onAppear {
-            model.agentPromptPreview = AgentCLI.buildPrompt(
-                dataset: model.dataset,
-                metrics: model.metrics,
-                rolling: model.rolling,
-                quotes: model.quotes
-            )
+            if model.agentPromptPreview.isEmpty {
+                model.agentPromptPreview = AgentCLI.buildPrompt(
+                    dataset: model.dataset,
+                    metrics: model.metrics,
+                    rolling: model.rolling,
+                    quotes: model.quotes
+                )
+            }
             model.detectCLIs()
         }
     }

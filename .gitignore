@@ -36,3 +36,9 @@ dist/
 # Python
 __pycache__/
 .venv/
+
+# Local market snapshots and generated research
+Resources/*.sqlite*
+Reports/
+*.app/
+*.pyc
