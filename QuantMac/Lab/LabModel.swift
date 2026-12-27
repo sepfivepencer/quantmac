@@ -44,6 +44,39 @@ final class LabModel {
     var daily: String { experiment?.daily(bars) ?? "" }
     var paperError: String?
     private var loaded = false
+    var scheduled = false
+    var lastAttempt: Date?
+
+    static func lastComplete(_ now: Date) -> String {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = TimeZone(identifier: "America/New_York")!
+        var date = now
+        if day(now, format: "HHmm") < "1830" {
+            date = calendar.date(byAdding: .day, value: -1, to: date)!
+        }
+        while calendar.isDateInWeekend(date) || Market.closed.contains(day(date)) {
+            date = calendar.date(byAdding: .day, value: -1, to: date)!
+        }
+        return day(date)
+    }
+
+    func shouldRefresh(_ now: Date) -> Bool {
+        guard scheduled, loaded, !busy, paperError == nil,
+            (bars.last?.date ?? "") < Self.lastComplete(now)
+        else { return false }
+        return lastAttempt.map { now.timeIntervalSince($0) >= 1800 } ?? true
+    }
+
+    func pollSchedule() async {
+        while scheduled && !Task.isCancelled {
+            let now = Date()
+            if shouldRefresh(now) {
+                lastAttempt = now
+                await update()
+            }
+            do { try await Task.sleep(for: .seconds(180)) } catch { return }
+        }
+    }
     init(root: URL? = nil) {
         self.root =
             root
@@ -58,7 +91,9 @@ final class LabModel {
         defer { busy = false }
         do {
             try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
-            let files = [cache, Bundle.main.url(forResource: "market", withExtension: "sqlite")].compactMap { $0 }
+            let files = [cache, Bundle.main.url(forResource: "market", withExtension: "sqlite")].compactMap {
+                $0
+            }
             var warning: String?
             for file in files where FileManager.default.fileExists(atPath: file.path) {
                 do {

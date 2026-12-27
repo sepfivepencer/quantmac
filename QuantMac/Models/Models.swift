@@ -2,7 +2,9 @@ import Foundation
 
 enum SidebarItem: String, CaseIterable, Identifiable, Hashable {
     case lab, candles, evidence, paper, journal
-    var isLab: Bool { [.lab,.candles,.evidence,.paper,.journal].contains(self) }
+    var isLab: Bool { [.lab, .candles, .evidence, .paper, .journal].contains(self) }
+    case learn, notes, notion
+    var isStudy: Bool { [.learn, .notes, .notion].contains(self) }
     case overview
     case `import`
     case performance
@@ -22,6 +24,9 @@ enum SidebarItem: String, CaseIterable, Identifiable, Hashable {
         case .evidence: return "实验验证"
         case .paper: return "模拟账户"
         case .journal: return "收盘研究"
+        case .learn: return "学习路线"
+        case .notes: return "研究笔记"
+        case .notion: return "Notion"
         case .overview: return "概览"
         case .import: return "导入"
         case .performance: return "绩效"
@@ -41,6 +46,9 @@ enum SidebarItem: String, CaseIterable, Identifiable, Hashable {
         case .evidence: return "Validation"
         case .paper: return "Paper"
         case .journal: return "Daily"
+        case .learn: return "Lessons"
+        case .notes: return "Research notebook"
+        case .notion: return "Notion"
         case .overview: return "Overview"
         case .import: return "Import"
         case .performance: return "Performance"
@@ -60,6 +68,9 @@ enum SidebarItem: String, CaseIterable, Identifiable, Hashable {
         case .evidence: return "checkmark.seal"
         case .paper: return "wallet.bifold"
         case .journal: return "doc.text.magnifyingglass"
+        case .learn: return "book"
+        case .notes: return "square.and.pencil"
+        case .notion: return "arrow.left.arrow.right"
         case .overview: return "square.grid.2x2"
         case .import: return "square.and.arrow.down"
         case .performance: return "chart.xyaxis.line"

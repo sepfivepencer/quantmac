@@ -60,7 +60,8 @@ enum AgentCLI {
             try process.run()
             process.waitUntilExit()
             let data = pipe.fileHandleForReading.readDataToEndOfFile()
-            let path = String(data: data, encoding: .utf8)?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+            let path =
+                String(data: data, encoding: .utf8)?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
             if process.terminationStatus == 0, FileManager.default.isExecutableFile(atPath: path) {
                 return path
             }
@@ -68,6 +69,16 @@ enum AgentCLI {
             return nil
         }
         return nil
+    }
+
+    static func checkChatGPT(_ command: String) throws {
+        guard URL(fileURLWithPath: command).lastPathComponent == "codex" else {
+            throw Issue("请选择本机 Codex CLI。")
+        }
+        let answer = try run(command: command, arguments: "login status", prompt: "", timeout: 8)
+        guard answer.localizedCaseInsensitiveContains("logged in using chatgpt") else {
+            throw Issue("无法确认 ChatGPT 登录，已停止。请在终端运行 codex login，以 ChatGPT 登录。")
+        }
     }
 
     static func run(command: String, arguments: String, prompt: String, timeout: TimeInterval = 600) throws
@@ -83,16 +94,27 @@ enum AgentCLI {
         if base == "ollama", args.isEmpty {
             args = ["run", "llama3.2"]
         }
-        if base == "codex", args.isEmpty {
+        let subscription = base == "codex" && args.isEmpty
+        if subscription {
+            try checkChatGPT(executable)
             args = [
-                "exec", "--sandbox", "read-only", "--skip-git-repo-check", "--ephemeral", "--color", "never", "-",
+                "exec", "--ignore-user-config", "-c", "forced_login_method=chatgpt", "--sandbox", "read-only",
+                "--skip-git-repo-check", "--ephemeral", "--color", "never", "-",
             ]
         }
         process.arguments = args
+        if base == "codex", subscription || args == ["login", "status"] {
+            var env = ProcessInfo.processInfo.environment
+            for key in ["OPENAI_API_KEY", "CODEX_API_KEY", "OPENAI_BASE_URL", "OPENAI_API_BASE"] {
+                env.removeValue(forKey: key)
+            }
+            process.environment = env
+        }
         // Regular files keep a verbose CLI from filling a pipe before it exits.
         let fm = FileManager.default
         let dir = fm.temporaryDirectory.appendingPathComponent(UUID().uuidString)
-        try fm.createDirectory(at: dir, withIntermediateDirectories: true, attributes: [.posixPermissions: 0o700])
+        try fm.createDirectory(
+            at: dir, withIntermediateDirectories: true, attributes: [.posixPermissions: 0o700])
         defer { try? fm.removeItem(at: dir) }
         let input = dir.appendingPathComponent("prompt")
         try Data(prompt.utf8).write(to: input)
@@ -133,8 +155,9 @@ enum AgentCLI {
         let out = try read(stdout)
         let err = try read(stderr)
         if process.terminationStatus != 0 {
-            let message = [out, err].filter { !$0.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }.joined(
-                separator: "\n")
+            let message = [out, err].filter { !$0.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }
+                .joined(
+                    separator: "\n")
             throw QuantError.cliFailed(message.isEmpty ? "退出码 \(process.terminationStatus)" : message)
         }
         let combined = out.isEmpty ? err : out
@@ -181,7 +204,8 @@ enum AgentCLI {
                 "profitFactor: \(metrics.profitFactor?.isInfinite == true ? "inf" : Formatters.num(metrics.profitFactor))"
             )
             lines.append(
-                "trades: \(metrics.tradeCount)  wins: \(metrics.winningTrades)  losses: \(metrics.losingTrades)")
+                "trades: \(metrics.tradeCount)  wins: \(metrics.winningTrades)  losses: \(metrics.losingTrades)"
+            )
             lines.append("")
         }
         if let dataset, !dataset.trades.isEmpty {

@@ -209,6 +209,7 @@ import Foundation
         try strategies()
         try account(folder)
         try imports()
+        try await learning(folder)
         if CommandLine.arguments.count > 1 {
             try await snapshot(URL(fileURLWithPath: CommandLine.arguments[1]), folder)
         }

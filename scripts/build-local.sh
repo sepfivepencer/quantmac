@@ -11,10 +11,11 @@ mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
 xcrun swiftc -swift-version 5 -target "$(uname -m)-apple-macos14.0" -parse-as-library -O -whole-module-optimization \
   QuantMac/*.swift QuantMac/*/*.swift -o "$APP/Contents/MacOS/QuantMac"
 sed -e 's/$(EXECUTABLE_NAME)/QuantMac/g' -e 's/$(PRODUCT_BUNDLE_IDENTIFIER)/app.quantmac.desktop/g' \
-    -e 's/$(PRODUCT_NAME)/QuantMac/g' -e 's/$(MARKETING_VERSION)/2.0.0/g' -e 's/$(CURRENT_PROJECT_VERSION)/2/g' \
+    -e 's/$(PRODUCT_NAME)/QuantMac/g' -e 's/$(MARKETING_VERSION)/2.1.0/g' -e 's/$(CURRENT_PROJECT_VERSION)/3/g' \
     -e 's/$(MACOSX_DEPLOYMENT_TARGET)/14.0/g' QuantMac/Info.plist > "$APP/Contents/Info.plist"
 plutil -insert CFBundleIconFile -string AppIcon "$APP/Contents/Info.plist"
 cp -R SampleData "$APP/Contents/Resources/"
+cp QuantMac/Study/{course.json,weekly.csv} "$APP/Contents/Resources/"
 if [[ -f Resources/market.sqlite ]]; then
   cp Resources/market.sqlite "$APP/Contents/Resources/"
 fi

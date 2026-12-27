@@ -37,6 +37,16 @@
 		DF1850872EAE6800162A95B6 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 179132CA14D18191B2BECAB8 /* Theme.swift */; };
 		EC8823D89B11E187C1BFD47F /* TableMapper.swift in Sources */ = {isa = PBXBuildFile; fileRef = 78BB5B05279394F8DA972BD0 /* TableMapper.swift */; };
 		F797275C4CDC3FC686F8E3DB /* AnalysisViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 67E35127A7BD87A550BDE0C4 /* AnalysisViews.swift */; };
+		82338A0DE5BFBD4EC8FA1563 /* Course.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC60DF162F20F6904FFDAF46 /* Course.swift */; };
+		539FF1E409D932154887C6A0 /* Archive.swift in Sources */ = {isa = PBXBuildFile; fileRef = 24F6D79126AD14279BB0D205 /* Archive.swift */; };
+		F522D83474A78DD0737A4ABE /* Notion.swift in Sources */ = {isa = PBXBuildFile; fileRef = E58BCB5C7316085E386F4A6C /* Notion.swift */; };
+		3DB0DDEFF1112866B9AF01EA /* Practice.swift in Sources */ = {isa = PBXBuildFile; fileRef = D742FF607EA0448264312368 /* Practice.swift */; };
+		C6B3A305CA9FD4F7B6835D6A /* LearnView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B980201AE8C0E25C38FA7C5 /* LearnView.swift */; };
+		6AF4F6E9898D28AC9197FEF9 /* ExerciseView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0710AEB4CFA3DD4014223061 /* ExerciseView.swift */; };
+		B6777C39E36CDD8457BEF09D /* NotebookView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8D4A30EBA85273BFE766C46D /* NotebookView.swift */; };
+		4C18417C69495A2523FE366C /* NotionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = ED8D9CE3B9239C45A90CD89F /* NotionView.swift */; };
+		E9D34DA95657C846C498B487 /* course.json in Resources */ = {isa = PBXBuildFile; fileRef = DE107380036BCB3FFC33F03C /* course.json */; };
+		4ECA8D8EE4C43FD9CFD25683 /* weekly.csv in Resources */ = {isa = PBXBuildFile; fileRef = CC8A4F4BA96C1B171F7298E5 /* weekly.csv */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -73,6 +83,16 @@
 		E245887186C395A1C6DBD7F7 /* Formatters.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Formatters.swift; sourceTree = "<group>"; };
 		EB61D7266413CC178239C13C /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		FF020EEAE6A768DE5B38A6AB /* DatasetImporter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DatasetImporter.swift; sourceTree = "<group>"; };
+		EC60DF162F20F6904FFDAF46 /* Course.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Course.swift; sourceTree = "<group>"; };
+		24F6D79126AD14279BB0D205 /* Archive.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Archive.swift; sourceTree = "<group>"; };
+		E58BCB5C7316085E386F4A6C /* Notion.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Notion.swift; sourceTree = "<group>"; };
+		D742FF607EA0448264312368 /* Practice.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Practice.swift; sourceTree = "<group>"; };
+		6B980201AE8C0E25C38FA7C5 /* LearnView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LearnView.swift; sourceTree = "<group>"; };
+		0710AEB4CFA3DD4014223061 /* ExerciseView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExerciseView.swift; sourceTree = "<group>"; };
+		8D4A30EBA85273BFE766C46D /* NotebookView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotebookView.swift; sourceTree = "<group>"; };
+		ED8D9CE3B9239C45A90CD89F /* NotionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotionView.swift; sourceTree = "<group>"; };
+		DE107380036BCB3FFC33F03C /* course.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = course.json; sourceTree = "<group>"; };
+		CC8A4F4BA96C1B171F7298E5 /* weekly.csv */ = {isa = PBXFileReference; lastKnownFileType = text; path = weekly.csv; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXGroup section */
@@ -175,6 +195,7 @@
 				1FCD914AE899198DB694D62F /* QuantMacApp.swift */,
 				79AAF772D23F97EFCFA39285 /* Agent */,
 				9686B7167F73DF98B3C81FB4 /* Analysis */,
+				F38B812EB61081708471215C /* Study */,
 				EFDCF466B553A06853A1B667 /* Lab */,
 				5753E2AB3DE04122910C0C41 /* App */,
 				3B1133CCAA98605F8632526F /* Import */,
@@ -201,6 +222,23 @@
 				AF28AB7BEE5398FCEF693B3C /* HeadlessVerify.swift */,
 			);
 			path = Support;
+			sourceTree = "<group>";
+		};
+		F38B812EB61081708471215C /* Study */ = {
+			isa = PBXGroup;
+			children = (
+				EC60DF162F20F6904FFDAF46 /* Course.swift */,
+				24F6D79126AD14279BB0D205 /* Archive.swift */,
+				E58BCB5C7316085E386F4A6C /* Notion.swift */,
+				D742FF607EA0448264312368 /* Practice.swift */,
+				6B980201AE8C0E25C38FA7C5 /* LearnView.swift */,
+				0710AEB4CFA3DD4014223061 /* ExerciseView.swift */,
+				8D4A30EBA85273BFE766C46D /* NotebookView.swift */,
+				ED8D9CE3B9239C45A90CD89F /* NotionView.swift */,
+				DE107380036BCB3FFC33F03C /* course.json */,
+				CC8A4F4BA96C1B171F7298E5 /* weekly.csv */,
+			);
+			path = Study;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -260,6 +298,8 @@
 			buildActionMask = 2147483647;
 			files = (
 				9FE665F73DDCD4F9CF51DE30 /* Assets.xcassets in Resources */,
+				E9D34DA95657C846C498B487 /* course.json in Resources */,
+				4ECA8D8EE4C43FD9CFD25683 /* weekly.csv in Resources */,
 				6489CC79113F911A9AA6999B /* SampleData in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -294,6 +334,14 @@
 				7A8871900CBD4C5ED1099739 /* Plots.swift in Sources */,
 				7A3939A349812CCD94BB1AFF /* Paper.swift in Sources */,
 				92F364F5D4539DDAC1BBB495 /* Market.swift in Sources */,
+				82338A0DE5BFBD4EC8FA1563 /* Course.swift in Sources */,
+				539FF1E409D932154887C6A0 /* Archive.swift in Sources */,
+				F522D83474A78DD0737A4ABE /* Notion.swift in Sources */,
+				3DB0DDEFF1112866B9AF01EA /* Practice.swift in Sources */,
+				C6B3A305CA9FD4F7B6835D6A /* LearnView.swift in Sources */,
+				6AF4F6E9898D28AC9197FEF9 /* ExerciseView.swift in Sources */,
+				B6777C39E36CDD8457BEF09D /* NotebookView.swift in Sources */,
+				4C18417C69495A2523FE366C /* NotionView.swift in Sources */,
 				AE8EFE85CF272B945E2797DF /* LabView.swift in Sources */,
 				A67A24594BC5CA1E354D285A /* LabModel.swift in Sources */,
 				200F9EB7C10AEDBB0FFF3746 /* Engine.swift in Sources */,
@@ -310,14 +358,14 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 2;
+				CURRENT_PROJECT_VERSION = 3;
 				DEAD_CODE_STRIPPING = YES;
 				ENABLE_APP_SANDBOX = NO;
 				ENABLE_HARDENED_RUNTIME = NO;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = QuantMac/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../Frameworks";
-				MARKETING_VERSION = 2.0.0;
+				MARKETING_VERSION = 2.1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = app.quantmac.desktop;
 				PRODUCT_NAME = QuantMac;
 				SDKROOT = macosx;
@@ -388,14 +436,14 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 2;
+				CURRENT_PROJECT_VERSION = 3;
 				DEAD_CODE_STRIPPING = YES;
 				ENABLE_APP_SANDBOX = NO;
 				ENABLE_HARDENED_RUNTIME = NO;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = QuantMac/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../Frameworks";
-				MARKETING_VERSION = 2.0.0;
+				MARKETING_VERSION = 2.1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = app.quantmac.desktop;
 				PRODUCT_NAME = QuantMac;
 				SDKROOT = macosx;

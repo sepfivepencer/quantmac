@@ -5,6 +5,30 @@ import SwiftUI
 @Observable
 final class AppModel {
     let lab = LabModel()
+    let study: Study
+    let usesPersonalStorage: Bool
+    let notion = NotionDesk()
+
+    func learn(_ chapter: String, part: LessonPart = .read, index: Int? = nil) {
+        study.routeBack = selection.isLab ? selection : nil
+        study.visit(chapter, part, section: index)
+        selection = .learn
+    }
+    func goToExperiment(_ lesson: Lesson) {
+        study.routeBack = nil
+        if lesson.id == "ml" && !lab.bars.isEmpty {
+            if lab.period == .crisis { lab.period = .full }
+            lab.selected = .online
+        }
+        if lesson.id == "live" && !lab.bars.isEmpty {
+            lab.replay = true
+            lab.replayYear = 2020
+            if let index = lab.bars.firstIndex(where: { $0.date == "2020-02-27" }) {
+                lab.replayHistory(steps: index - lab.replayStart)
+            }
+        }
+        selection = lesson.route
+    }
     var selection: SidebarItem = .lab
     var dataset: ImportedDataset?
     var metrics: PerformanceMetrics?
@@ -28,7 +52,10 @@ final class AppModel {
 
     private let defaults = UserDefaults.standard
 
-    init() {
+    init(studyRoot: URL? = nil) {
+        usesPersonalStorage = studyRoot == nil
+        study = Study(folder: studyRoot)
+        notion.link = study.data.parent
         loadSettings()
         detectedCLIs = AgentCLI.detectInstalled()
         if agentCommand.isEmpty,

@@ -4,19 +4,28 @@ import UniformTypeIdentifiers
 struct ContentView: View {
     @Environment(AppModel.self) private var model
     @ViewState private var importerPresented = false
+    @AppStorage("autoPaperClose") private var autoPaperClose = false
 
     var body: some View {
         NavigationSplitView {
             sidebar
         } detail: {
-            VStack(spacing: 0) {
-                if model.selection.isLab { LabBar(lab: model.lab, section: model.selection) } else { toolbar }
-                Divider().overlay(Theme.cardStroke)
-                detail
-                    .frame(maxWidth: .infinity, maxHeight: .infinity)
-                if model.selection.isLab { LabFoot(lab: model.lab) } else { statusBar }
+            if model.selection.isStudy {
+                StudyChrome(store: model.study).background(Theme.bg)
+            } else {
+                VStack(spacing: 0) {
+                    if model.selection.isLab {
+                        LabBar(lab: model.lab, section: model.selection)
+                    } else {
+                        toolbar
+                    }
+                    Divider().overlay(Theme.cardStroke)
+                    detail
+                        .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    if model.selection.isLab { LabFoot(lab: model.lab) } else { statusBar }
+                }
+                .background(Theme.bg)
             }
-            .background(Theme.bg)
         }
         .navigationSplitViewStyle(.balanced)
         .background(Theme.bg)
@@ -37,6 +46,10 @@ struct ContentView: View {
             }
         }
         .task { await model.lab.load() }
+        .task(id: autoPaperClose) {
+            model.lab.scheduled = autoPaperClose && model.usesPersonalStorage
+            if model.lab.scheduled { await model.lab.pollSchedule() }
+        }
     }
 
     private var importTypes: [UTType] {
@@ -71,6 +84,7 @@ struct ContentView: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 3) {
                     sidebarGroup("策略实验", SidebarItem.allCases.filter(\.isLab))
+                    sidebarGroup("学习与记录", [.learn, .notes, .notion])
                     sidebarGroup("导入报告", [.overview, .import, .performance, .blotter, .positions, .rolling])
                     sidebarGroup("工具", [.quotes, .agent, .settings])
                 }.padding(.horizontal, 10)
@@ -147,6 +161,7 @@ struct ContentView: View {
     private var detail: some View {
         switch model.selection {
         case .lab, .candles, .evidence, .paper, .journal: LabScreen(lab: model.lab, section: model.selection)
+        case .learn, .notes, .notion: EmptyView()
         case .overview: OverviewView()
         case .import: ImportView(importerPresented: $importerPresented)
         case .performance: PerformanceView()

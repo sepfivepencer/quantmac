@@ -8,9 +8,11 @@ import SwiftUI
         let temporary = home.appendingPathComponent(UUID().uuidString)
         try FileManager.default.createDirectory(at: temporary, withIntermediateDirectories: true)
         defer { try? FileManager.default.removeItem(at: temporary) }
-        let model = AppModel()
+        let model = AppModel(studyRoot: temporary)
+        precondition(model.study.lessons.count == 8, "Missing course resources")
         model.lab.root = temporary
-        try FileManager.default.copyItem(at: URL(fileURLWithPath: "Resources/market.sqlite"), to: model.lab.cache)
+        try FileManager.default.copyItem(
+            at: URL(fileURLWithPath: "Resources/market.sqlite"), to: model.lab.cache)
         await model.lab.load()
         precondition(model.lab.experiment != nil)
         model.loadSampleData()
@@ -23,9 +25,18 @@ import SwiftUI
         w.setFrameOrigin(NSPoint(x: -4500, y: 30))
         w.orderBack(nil)
         for id in [
-            "lab", "candles", "evidence", "paper", "journal", "overview", "agent", "paper-future", "lab-compact",
+            "lab", "candles", "evidence", "paper", "journal", "overview", "agent", "paper-future", "learn",
+            "learn-exercise", "learn-quiz", "notes", "notion", "lab-compact", "learn-compact",
         ] {
             model.selection = SidebarItem(rawValue: String(id.split(separator: "-")[0]))!
+            if id == "learn" { model.study.visit("risk", section: 2) }
+            if id == "learn-exercise" { model.study.visit("risk", .practice) }
+            if id == "learn-quiz" { model.study.visit("market", .test) }
+            if id == "notes" {
+                model.study.capture(model.lab, lesson: "strategy")
+                if let first = model.study.currentNote { model.study.basket.insert(first.id) }
+            }
+            if id == "learn-compact" { model.study.visit("strategy", .practice) }
             if id == "paper" {
                 model.lab.replay = true
                 model.lab.replayHistory(steps: 23)

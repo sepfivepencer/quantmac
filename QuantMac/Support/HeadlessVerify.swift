@@ -24,6 +24,17 @@ enum HeadlessVerify {
         ]
 
         do {
+            let course = try Course.load()
+            let sample = try WeeklySample.bundled.get()
+            let ranking = try sample.run(.init())
+            let lessonReport: [String: Any] = [
+                "chapters": course.stages.count,
+                "sections": course.stages.flatMap(\.sections).count,
+                "questions": course.stages.flatMap(\.quiz).count,
+                "symbols": sample.rows.first?.count ?? 0,
+                "periods": ranking.periods,
+                "meanIC": ranking.mean,
+            ]
             let jsonURL = URL(fileURLWithPath: sampleDir).appendingPathComponent("strategy_report.json")
             let csvURL = URL(fileURLWithPath: sampleDir).appendingPathComponent("equity_curve.csv")
             let xlsxURL = URL(fileURLWithPath: sampleDir).appendingPathComponent("trades.xlsx")
@@ -80,6 +91,7 @@ enum HeadlessVerify {
                     "trades": csvSet.trades.count,
                 ],
                 "xlsx": xlsxSummary,
+                "course": lessonReport,
                 "metrics": [
                     "totalReturn": jsonValue(metrics.totalReturn),
                     "cagr": jsonValue(metrics.cagr),
@@ -114,7 +126,9 @@ enum HeadlessVerify {
             report["error"] = error.localizedDescription
         }
 
-        if let data = try? JSONSerialization.data(withJSONObject: report, options: [.prettyPrinted, .sortedKeys]) {
+        if let data = try? JSONSerialization.data(
+            withJSONObject: report, options: [.prettyPrinted, .sortedKeys])
+        {
             try? data.write(to: URL(fileURLWithPath: outputPath))
             FileHandle.standardOutput.write(data)
             FileHandle.standardOutput.write(Data("\n".utf8))

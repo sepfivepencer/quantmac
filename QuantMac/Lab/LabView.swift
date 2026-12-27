@@ -1,6 +1,7 @@
 import SwiftUI
 
 struct LabBar: View {
+    @Environment(AppModel.self) private var app
     @Bindable var lab: LabModel
     let section: SidebarItem
     var body: some View {
@@ -26,6 +27,18 @@ struct LabBar: View {
                 Text("六个标的 · 固定 200 日均线 · 单边成本 0.05%").foregroundStyle(Theme.muted)
             }
             Spacer()
+            Menu {
+                Button("市场与成本") { app.learn("market", index: 5) }
+                Button("从表格到均线") { app.learn("python", index: 5) }
+                Button("复权与行情") { app.learn("data", index: 2) }
+                Button("策略与动量实验") { app.learn("strategy", part: .practice) }
+                Button("如何排查未来数据") { app.learn("backtest", index: 2) }
+                Button("回撤与回本") { app.learn("risk", part: .practice) }
+                Button("模拟风控") { app.learn("live", part: .practice) }
+                Button("逻辑回归与标签") { app.learn("ml", index: 0) }
+            } label: {
+                Image(systemName: "book")
+            }.fixedSize().help("学习相关概念").accessibilityLabel("学习相关概念")
             if lab.busy { ProgressView().controlSize(.small) }
             Button {
                 Task { await lab.update() }
@@ -65,7 +78,8 @@ struct LabScreen: View {
                     case .paper: AccountScreen(lab: lab)
                     default: journal(x)
                     }
-                }.padding(.horizontal, 24).padding(.vertical, 20).frame(maxWidth: .infinity, alignment: .leading)
+                }.padding(.horizontal, 24).padding(.vertical, 20).frame(
+                    maxWidth: .infinity, alignment: .leading)
             }.id(section)
         } else {
             ContentUnavailableView {
@@ -97,6 +111,9 @@ struct LabScreen: View {
                 .popover(isPresented: $explain, arrowEdge: .bottom) {
                     ResultHelp(run: selected, width: x.width)
                 }
+            Button("记实验", systemImage: "square.and.pencil") {
+                appCapture()
+            }
             exportMenu(x)
         }
         ComparisonPlot(series: series, width: x.width)
@@ -113,7 +130,8 @@ struct LabScreen: View {
                 lab.offset = max(
                     0,
                     lab.bars.count - 1
-                        - (lab.bars.firstIndex(where: { $0.date == selected.dates[selected.trough] }) ?? 0) - 60)
+                        - (lab.bars.firstIndex(where: { $0.date == selected.dates[selected.trough] }) ?? 0) - 60
+                )
                 model.selection = .candles
             }
             .disabled(selected.worst >= 0).help("查看回撤谷底前后的标的日线行情")
@@ -156,6 +174,10 @@ struct LabScreen: View {
         if lab.period == .recent { Text("含未完整年份，年化结果受短期波动影响较大。").foregroundStyle(Theme.gold) }
     }
     @Environment(AppModel.self) private var model
+    private func appCapture() {
+        model.study.capture(lab, lesson: lab.selected == .online ? "ml" : "strategy")
+        model.selection = .notes
+    }
     private func color(_ r: Simulation) -> Color {
         if r.rule == .hold { return inks[0] }
         if r.rule == .monthly { return inks[1] }
@@ -262,6 +284,12 @@ struct LabScreen: View {
             maxWidth: .infinity, alignment: .leading
         ).padding(18).quantCard()
         HStack {
+            Button("记入笔记") {
+                model.study.add(
+                    StudyNote(
+                        title: lab.symbol + " 收盘研究 · " + lab.latest, body: lab.daily, record: LabRecord(lab)))
+                model.selection = .notes
+            }
             Button("保存收盘简报") { lab.export(lab.daily, lab.symbol + "-" + lab.latest + ".md") }
             exportMenu(x)
             Button("准备 Agent 分析") {
@@ -311,9 +339,9 @@ private struct ResultHelp: View {
         let peak = bottom / (1 + run.worst)
         let rebound = percent(-run.worst / (1 + run.worst))
         return """
-        最大回撤是从前高到随后低点的最大跌幅。本次从 \(dollars(peak)) 跌至 \(dollars(bottom))，\
-        跌幅 \(percent(-run.worst))。要回到前高，需从低点上涨 \(rebound)。
-        """
+            最大回撤是从前高到随后低点的最大跌幅。本次从 \(dollars(peak)) 跌至 \(dollars(bottom))，\
+            跌幅 \(percent(-run.worst))。要回到前高，需从低点上涨 \(rebound)。
+            """
     }
 
     var body: some View {
@@ -343,7 +371,8 @@ private struct FillsView: View {
                 Spacer()
                 Button("导出所选策略") {
                     lab.export(
-                        experiment.orderFile([run]), experiment.symbol + "-" + run.rule.rawValue + "-orders.csv")
+                        experiment.orderFile([run]), experiment.symbol + "-" + run.rule.rawValue + "-orders.csv"
+                    )
                 }
                 Button("完成") { dismiss() }.keyboardShortcut(.defaultAction)
             }
@@ -355,7 +384,8 @@ private struct FillsView: View {
             Table(run.orders) {
                 TableColumn("信号收盘") { t in Text(t.decision ?? "预设买入") }.width(min: 95, ideal: 105)
                 TableColumn("成交日期") { t in Text(t.date) }.width(min: 95, ideal: 105)
-                TableColumn("方向") { t in Text(t.buy ? "买" : "卖").foregroundStyle(t.buy ? Theme.accent : Theme.gold)
+                TableColumn("方向") { t in
+                    Text(t.buy ? "买" : "卖").foregroundStyle(t.buy ? Theme.accent : Theme.gold)
                 }.width(40)
                 TableColumn("开盘价") { t in Text(decimal(t.price, 4)) }.width(min: 74, ideal: 80)
                 TableColumn("成交额") { t in Text(dollars(t.amount)) }

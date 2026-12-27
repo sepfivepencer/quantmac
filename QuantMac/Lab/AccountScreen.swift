@@ -2,18 +2,27 @@ import SwiftUI
 
 struct AccountScreen: View {
     @Bindable var lab: LabModel
+    @AppStorage("autoPaperClose") private var autoPaperClose = false
     @ViewState private var stopConfirm = false
     @ViewState private var restartConfirm = false
     var body: some View {
         HStack {
             SectionHeader(
                 title: lab.replay ? "历史演练" : "前瞻模拟",
-                subtitle: lab.replay ? "按交易日回放历史信号和风控，使用独立账本。" : "只在更新日线时结算新交易日。初始资金为虚拟美元。")
+                subtitle: lab.replay ? "按交易日回放历史信号和风控，使用独立账本。" : "更新完整日线后结算新交易日。初始资金为虚拟美元。")
             Spacer()
             Picker("账户", selection: $lab.replay) {
                 Text("历史演练").tag(true)
                 Text("前瞻模拟").tag(false)
             }.labelsHidden().pickerStyle(.segmented).frame(width: 214)
+        }
+        if !lab.replay {
+            HStack {
+                Toggle("收盘后自动模拟", isOn: $autoPaperClose).toggleStyle(.switch)
+                Text("纽约交易日 18:30 后检查。仅在应用窗口运行且 Mac 唤醒时更新，休眠后可补算。")
+                    .foregroundStyle(Theme.muted).font(.caption)
+                Spacer(minLength: 0)
+            }
         }
         if lab.replay {
             HStack {
@@ -55,7 +64,8 @@ struct AccountScreen: View {
             }.monospacedDigit().padding(18).quantCard()
             if let reason = book.stopped {
                 Label(
-                    reason + (book.positions.isEmpty ? " · 已空仓" : " · 待下一开盘退出"), systemImage: "pause.circle.fill"
+                    reason + (book.positions.isEmpty ? " · 已空仓" : " · 待下一开盘退出"),
+                    systemImage: "pause.circle.fill"
                 ).foregroundStyle(Theme.gold)
             } else {
                 Label("模拟中 · 最早可成交日 " + book.created, systemImage: "checkmark.shield").foregroundStyle(

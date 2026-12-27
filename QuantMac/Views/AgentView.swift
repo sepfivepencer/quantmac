@@ -2,6 +2,7 @@ import SwiftUI
 
 struct AgentView: View {
     @Environment(AppModel.self) private var model
+    @ViewState private var authStatus = ""
 
     var body: some View {
         @Bindable var model = model
@@ -32,7 +33,18 @@ struct AgentView: View {
             }
 
             if model.agentCommand.hasSuffix("codex") && model.agentArguments.isEmpty {
-                Text("空参数使用 exec 只读模式。发送将调用本机已登录的服务，可能消耗用量。").foregroundStyle(Theme.gold)
+                HStack {
+                    Button("检查 ChatGPT 登录") {
+                        let command = model.agentCommand
+                        Task {
+                            let ready = await Task.detached { (try? AgentCLI.checkChatGPT(command)) != nil }
+                                .value
+                            authStatus = ready ? "已登录 ChatGPT" : "未确认，请在终端运行 codex login"
+                        }
+                    }
+                    Text(authStatus).foregroundStyle(Theme.accent)
+                    Text("空参数仅用 ChatGPT 登录，手动发送会消耗套餐用量。").foregroundStyle(Theme.gold)
+                }.onChange(of: model.agentCommand) { _, _ in authStatus = "" }
             }
             if model.detectedCLIs.isEmpty {
                 Text("未检测到常见 CLI。请安装后重试，或在上方填写可执行路径。未配置时会明确失败。")
